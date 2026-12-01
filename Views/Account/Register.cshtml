@@ -1,0 +1,14 @@
+﻿<div class="col-md-5 mx-auto mt-4">
+  <h3>Daftar Akun Customer</h3>
+  <p class="text-danger">@ViewBag.Error</p>
+  <form method="post">
+    <input name="fullName" class="form-control mb-2" placeholder="Nama lengkap" required />
+    <input name="phone" class="form-control mb-2" placeholder="No. telepon" required />
+    <input name="address" class="form-control mb-2" placeholder="Alamat" required />
+    <input name="ktp" class="form-control mb-2" placeholder="No. KTP (16 digit)" maxlength="16" minlength="16" required />
+    <input name="username" class="form-control mb-2" placeholder="Username" required />
+    <input name="password" type="password" class="form-control mb-2" placeholder="Password" required />
+    <button class="btn btn-primary w-100">Daftar</button>
+  </form>
+  <p class="mt-2">Sudah punya akun? <a asp-action="Login">Login</a></p>
+</div>

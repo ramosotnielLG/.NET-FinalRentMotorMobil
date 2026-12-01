@@ -1,0 +1,8 @@
+﻿@model IEnumerable<Rental>
+<h3 class="mt-3">Sewa Saya</h3>
+<table class="table table-striped">
+  <tr><th>Kode</th><th>Kendaraan</th><th>Tgl Sewa</th><th>Rencana Kembali</th><th>Total</th><th>Status</th></tr>
+  @foreach (var r in Model) {
+  <tr><td>@r.RentalCode</td><td>@r.VehicleName</td><td>@r.RentalDate.ToString("dd/MM/yyyy")</td>
+      <td>@r.PlannedReturnDate.ToString("dd/MM/yyyy")</td><td>@r.TotalCost.ToString("N0")</td><td>@r.Status</td></tr>}
+</table>

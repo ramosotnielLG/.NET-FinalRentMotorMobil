@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using MySqlConnector;
 
-[Authorize]
+[Authorize(Roles = "Admin,Staff")]
 public class VehiclesController : Controller
 {
 	private readonly MySqlConnection _db;

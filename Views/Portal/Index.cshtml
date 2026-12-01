@@ -1,0 +1,13 @@
+﻿@model IEnumerable<Vehicle>
+<h3 class="mt-3">Kendaraan Tersedia</h3>
+<div class="row">
+  @foreach (var v in Model) {
+  <div class="col-md-4 mb-3">
+    <div class="card p-3">
+      <h5>@v.Brand @v.Model <small class="text-muted">(@v.Type)</small></h5>
+      <div>@v.PlateNumber · @v.Color · @v.Year</div>
+      <div class="fw-bold my-2">Rp @v.DailyRate.ToString("N0") / hari</div>
+      <a class="btn btn-primary" asp-action="Rent" asp-route-id="@v.Id">Sewa</a>
+    </div>
+  </div>}
+</div>

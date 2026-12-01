@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using MySqlConnector;
 using System.Security.Claims;
 
-[Authorize]
+[Authorize(Roles = "Admin,Staff")]
 public class ReturnsController : Controller
 {
     private readonly MySqlConnection _db;

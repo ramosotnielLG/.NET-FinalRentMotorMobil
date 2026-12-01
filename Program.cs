@@ -9,7 +9,7 @@ DefaultTypeMap.MatchNamesWithUnderscores = true;
 builder.Services.AddControllersWithViews();
 builder.Services.AddScoped(_ => new MySqlConnection(builder.Configuration.GetConnectionString("Default")));
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
-    .AddCookie(o => o.LoginPath = "/Account/Login");
+    .AddCookie(o => { o.LoginPath = "/Account/Login"; o.AccessDeniedPath = "/Account/AccessDenied"; });
 
 var app = builder.Build();
 if (!app.Environment.IsDevelopment()) app.UseExceptionHandler("/Home/Error");
