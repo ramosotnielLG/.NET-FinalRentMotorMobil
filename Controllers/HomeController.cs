@@ -1,25 +1,20 @@
+using Dapper;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using RentalMotorMobil.Models;
-using System.Diagnostics;
+using MySqlConnector;
 
-namespace RentalMotorMobil.Controllers
+[Authorize]
+public class HomeController : Controller
 {
-    public class HomeController : Controller
+    private readonly MySqlConnection _db;
+    public HomeController(MySqlConnection db) => _db = db;
+
+    public async Task<IActionResult> Index()
     {
-        public IActionResult Index()
-        {
-            return View();
-        }
-
-        public IActionResult Privacy()
-        {
-            return View();
-        }
-
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
-        {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
-        }
+        ViewBag.Vehicles = await _db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM vehicles");
+        ViewBag.Available = await _db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM vehicles WHERE status='Tersedia'");
+        ViewBag.Running = await _db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM rentals WHERE status='Berjalan'");
+        ViewBag.Income = await _db.ExecuteScalarAsync<decimal?>("SELECT SUM(amount) FROM payments") ?? 0m;
+        return View();
     }
 }

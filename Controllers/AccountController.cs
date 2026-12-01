@@ -1,10 +1,9 @@
 ﻿using Dapper;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
-using Microsoft.AspNetCore.Mvc;
 using MySqlConnector;
-using RentalMotorMobil.Models;
 using System.Security.Claims;
+using Microsoft.AspNetCore.Mvc;
 
 public class AccountController : Controller
 {

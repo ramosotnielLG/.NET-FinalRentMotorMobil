@@ -1,5 +1,14 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
-@{
-}
+﻿<nav class="navbar navbar-expand navbar-dark bg-dark px-3">
+    <a class="navbar-brand" asp-controller="Home" asp-action="Index">Rental</a>
+    @if (User.Identity!.IsAuthenticated)
+    {
+        <ul class="navbar-nav me-auto">
+            <li class="nav-item"><a class="nav-link" asp-controller="Vehicles" asp-action="Index">Kendaraan</a></li>
+            <li class="nav-item"><a class="nav-link" asp-controller="Customers" asp-action="Index">Pelanggan</a></li>
+            <li class="nav-item"><a class="nav-link" asp-controller="Rentals" asp-action="Index">Penyewaan</a></li>
+            <li class="nav-item"><a class="nav-link" asp-controller="Returns" asp-action="Index">Pengembalian</a></li>
+            <li class="nav-item"><a class="nav-link" asp-controller="Payments" asp-action="Index">Pembayaran</a></li>
+        </ul>
+        <a class="nav-link text-white" asp-controller="Account" asp-action="Logout">Logout (@User.Identity.Name)</a>
+    }
+</nav>

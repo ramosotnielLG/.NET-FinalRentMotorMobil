@@ -2,7 +2,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using MySqlConnector;
-using RentalMotorMobil.Models;
 using System.Security.Claims;
 
 [Authorize]

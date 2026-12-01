@@ -1,0 +1,15 @@
+﻿@model Vehicle
+<h3 class="mt-3">Edit Kendaraan</h3>
+<form method="post" class="col-md-5">
+    <input type="hidden" asp-for="Id" />
+    <select asp-for="Type" class="form-select mb-2"><option>Motor</option><option>Mobil</option></select>
+    <input asp-for="Brand" class="form-control mb-2" />
+    <input asp-for="Model" class="form-control mb-2" />
+    <input asp-for="PlateNumber" class="form-control mb-2" />
+    <input asp-for="Year" class="form-control mb-2" />
+    <input asp-for="Color" class="form-control mb-2" />
+    <input asp-for="DailyRate" class="form-control mb-2" />
+    <select asp-for="Status" class="form-select mb-2"><option>Tersedia</option><option>Disewa</option><option>Perawatan</option></select>
+    <button class="btn btn-primary">Update</button>
+    <a asp-action="Index" class="btn btn-secondary">Batal</a>
+</form>

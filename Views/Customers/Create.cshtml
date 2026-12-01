@@ -1,0 +1,11 @@
+﻿@model Customer
+<h3 class="mt-3">Tambah Pelanggan</h3>
+<div asp-validation-summary="All" class="text-danger"></div>
+<form method="post" class="col-md-5">
+    <input asp-for="Name" class="form-control mb-2" placeholder="Nama lengkap" required />
+    <input asp-for="Phone" class="form-control mb-2" placeholder="No. telepon" required />
+    <input asp-for="Address" class="form-control mb-2" placeholder="Alamat" required />
+    <input asp-for="KtpNumber" class="form-control mb-2" placeholder="No. KTP (16 digit)" maxlength="16" minlength="16" required />
+    <button class="btn btn-primary">Simpan</button>
+    <a asp-action="Index" class="btn btn-secondary">Batal</a>
+</form>
