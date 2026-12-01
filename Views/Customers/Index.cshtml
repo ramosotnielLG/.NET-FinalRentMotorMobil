@@ -3,21 +3,14 @@
 <p class="text-danger">@TempData["Error"]</p>
 <a class="btn btn-success mb-2" asp-action="Create">+ Tambah</a>
 <table class="table table-striped">
-    <tr><th>Nama</th><th>Telepon</th><th>Alamat</th><th>No. KTP</th><th></th></tr>
-    @foreach (var c in Model)
-    {
-        <tr>
-            <td>@c.Name</td>
-            <td>@c.Phone</td>
-            <td>@c.Address</td>
-            <td>@c.KtpNumber</td>
-            <td>
-                <a class="btn btn-sm btn-warning" asp-action="Edit" asp-route-id="@c.Id">Edit</a>
-                <form asp-action="Delete" asp-route-id="@c.Id" method="post" class="d-inline"
-                      onsubmit="return confirm('Hapus?')">
-                    <button class="btn btn-sm btn-danger">Hapus</button>
-                </form>
-            </td>
-        </tr>
-    }
+  <tr><th>Nama</th><th>Telepon</th><th>Alamat</th><th>No. KTP</th><th></th></tr>
+  @foreach (var c in Model) {
+  <tr>
+    <td>@c.Name</td><td>@c.Phone</td><td>@c.Address</td><td>@c.KtpNumber</td>
+    <td>
+      <a class="btn btn-sm btn-warning" asp-action="Edit" asp-route-id="@c.Id">Edit</a>
+      <form asp-action="Delete" asp-route-id="@c.Id" method="post" class="d-inline" onsubmit="return confirm('Hapus?')">
+        <button class="btn btn-sm btn-danger">Hapus</button></form>
+    </td>
+  </tr>}
 </table>

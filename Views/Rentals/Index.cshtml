@@ -1,5 +1,13 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
-@{
-}
+﻿@model IEnumerable<Rental>
+<h3 class="mt-3">Data Penyewaan</h3>
+<a class="btn btn-success mb-2" asp-action="Create">+ Sewa Baru</a>
+<table class="table table-striped">
+  <tr><th>Kode</th><th>Pelanggan</th><th>Kendaraan</th><th>Tgl Sewa</th><th>Rencana Kembali</th><th>Total</th><th>Status</th><th></th></tr>
+  @foreach (var r in Model) {
+  <tr>
+    <td>@r.RentalCode</td><td>@r.CustomerName</td><td>@r.VehicleName</td>
+    <td>@r.RentalDate.ToString("dd/MM/yyyy")</td><td>@r.PlannedReturnDate.ToString("dd/MM/yyyy")</td>
+    <td>@r.TotalCost.ToString("N0")</td><td>@r.Status</td>
+    <td>@if (r.Status == "Berjalan") { <a class="btn btn-sm btn-warning" asp-controller="Returns" asp-action="Create" asp-route-id="@r.Id">Kembalikan</a> }</td>
+  </tr>}
+</table>

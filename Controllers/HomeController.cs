@@ -1,4 +1,4 @@
-using Dapper;
+﻿using Dapper;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using MySqlConnector;
@@ -8,7 +8,6 @@ public class HomeController : Controller
 {
     private readonly MySqlConnection _db;
     public HomeController(MySqlConnection db) => _db = db;
-
     public async Task<IActionResult> Index()
     {
         ViewBag.Vehicles = await _db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM vehicles");

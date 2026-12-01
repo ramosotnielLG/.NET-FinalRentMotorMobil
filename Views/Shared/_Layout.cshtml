@@ -4,10 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - RentalMotorMobil</title>
-    <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/RentalMotorMobil.styles.css" asp-append-version="true" />
 </head>
 <body>
     <header>
@@ -15,26 +13,24 @@
             <a class="navbar-brand" asp-controller="Home" asp-action="Index">Rental</a>
             @if (User.Identity!.IsAuthenticated)
             {
-                <a class="nav-link text-white" asp-controller="Vehicles" asp-action="Index">Kendaraan</a>
-                <a class="nav-link text-white" asp-controller="Customers" asp-action="Index">Pelanggan</a>
-                <a class="nav-link text-white" asp-controller="Rentals" asp-action="Index">Penyewaan</a>
-                <a class="nav-link text-white" asp-controller="Returns" asp-action="Index">Pengembalian</a>
-                <a class="nav-link text-white" asp-controller="Payments" asp-action="Index">Pembayaran</a>
-                <a class="nav-link text-white ms-auto" asp-controller="Account" asp-action="Logout">Logout (@User.Identity.Name)</a>
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" asp-controller="Vehicles" asp-action="Index">Kendaraan</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Customers" asp-action="Index">Pelanggan</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Rentals" asp-action="Index">Penyewaan</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Returns" asp-action="Index">Pengembalian</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Payments" asp-action="Index">Pembayaran</a></li>
+                </ul>
+                <a class="nav-link text-white" asp-controller="Account" asp-action="Logout">Logout (@User.Identity.Name)</a>
             }
         </nav>
     </header>
+
     <div class="container">
         <main role="main" class="pb-3">
             @RenderBody()
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - RentalMotorMobil - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-        </div>
-    </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

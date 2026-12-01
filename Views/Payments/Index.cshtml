@@ -1,17 +1,9 @@
-﻿@model IEnumerable<dynamic>
+﻿@model IEnumerable<PaymentRow>
 <h3 class="mt-3">Data Pembayaran</h3>
 <p><b>Total pemasukan: Rp @(((decimal)ViewBag.Total).ToString("N0"))</b></p>
 <table class="table table-striped">
-    <tr><th>Kode Sewa</th><th>Pelanggan</th><th>Tanggal</th><th>Jumlah</th><th>Metode</th><th>Jenis</th></tr>
-    @foreach (var p in Model)
-    {
-        <tr>
-            <td>@p.RentalCode</td>
-            <td>@p.CustomerName</td>
-            <td>@(((DateTime)p.PaymentDate).ToString("dd/MM/yyyy HH:mm"))</td>
-            <td>@(((decimal)p.Amount).ToString("N0"))</td>
-            <td>@p.Method</td>
-            <td>@p.PaymentType</td>
-        </tr>
-    }
+  <tr><th>Kode Sewa</th><th>Pelanggan</th><th>Tanggal</th><th>Jumlah</th><th>Metode</th><th>Jenis</th></tr>
+  @foreach (var p in Model) {
+  <tr><td>@p.RentalCode</td><td>@p.CustomerName</td><td>@p.PaymentDate.ToString("dd/MM/yyyy HH:mm")</td>
+      <td>@p.Amount.ToString("N0")</td><td>@p.Method</td><td>@p.PaymentType</td></tr>}
 </table>

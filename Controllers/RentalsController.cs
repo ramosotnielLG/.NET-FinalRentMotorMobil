@@ -36,7 +36,9 @@ public class RentalsController : Controller
         r.TotalDays = (r.PlannedReturnDate.Date - r.RentalDate.Date).Days;
         if (r.TotalDays < 1) { ModelState.AddModelError("", "Tanggal kembali minimal 1 hari setelah sewa"); await LoadDropdowns(); return View(r); }
 
-        var rate = await _db.ExecuteScalarAsync<decimal?>("SELECT daily_rate FROM vehicles WHERE id=@VehicleId AND status='Tersedia'", r) ?? 0;
+        var rate = await _db.ExecuteScalarAsync<decimal?>(
+            "SELECT daily_rate FROM vehicles WHERE id=@VehicleId AND status='Tersedia'", new { r.VehicleId }) ?? 0m;
+        if (rate == 0) { ModelState.AddModelError("", "Kendaraan tidak tersedia"); await LoadDropdowns(); return View(r); }
 
         r.DailyRate = rate; r.TotalCost = rate * r.TotalDays;
         var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
@@ -48,19 +50,20 @@ public class RentalsController : Controller
         var rentalId = await _db.ExecuteScalarAsync<int>(@"
             INSERT INTO rentals (rental_code,customer_id,vehicle_id,user_id,rental_date,planned_return_date,total_days,daily_rate,total_cost)
             VALUES (@RentalCode,@CustomerId,@VehicleId,@uid,@RentalDate,@PlannedReturnDate,@TotalDays,@DailyRate,@TotalCost);
-            SELECT LAST_INSERT_ID();", new
-        {
-            r.RentalCode,
-            r.CustomerId,
-            r.VehicleId,
-            uid = userId,
-            r.RentalDate,
-            r.PlannedReturnDate,
-            r.TotalDays,
-            r.DailyRate,
-            r.TotalCost
-        }, tx);
-        await _db.ExecuteAsync("UPDATE vehicles SET status='Disewa' WHERE id=@VehicleId", r, tx);
+            SELECT LAST_INSERT_ID();",
+            new
+            {
+                r.RentalCode,
+                r.CustomerId,
+                r.VehicleId,
+                uid = userId,
+                r.RentalDate,
+                r.PlannedReturnDate,
+                r.TotalDays,
+                r.DailyRate,
+                r.TotalCost
+            }, tx);
+        await _db.ExecuteAsync("UPDATE vehicles SET status='Disewa' WHERE id=@VehicleId", new { r.VehicleId }, tx);
         await _db.ExecuteAsync(@"INSERT INTO payments (rental_id,payment_date,amount,method,payment_type)
             VALUES (@rentalId,NOW(),@TotalCost,@Method,'Sewa')",
             new { rentalId, r.TotalCost, Method = r.Method ?? "Tunai" }, tx);
