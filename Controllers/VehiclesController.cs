@@ -3,6 +3,8 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using MySqlConnector;
 
+[ApiController]
+[Route("api/vehicles")]
 [Authorize(Roles = "Admin,Staff")]
 public class VehiclesController : Controller
 {
