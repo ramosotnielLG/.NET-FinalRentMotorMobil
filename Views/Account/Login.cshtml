@@ -8,126 +8,173 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Masuk - Rental</title>
     <style>
-        :root {
-            --sand: #efe6d6;
-            --clay: #b7714b;
-            --bark: #5a3d2b;
-            --moss: #6b7355;
-            --ink: #2f2118;
-        }
-        * { box-sizing: border-box; margin: 0; }
-        body {
-            min-height: 100vh;
-            display: grid;
-            place-items: center;
-            padding: 24px;
-            font-family: "Segoe UI", system-ui, sans-serif;
-            color: var(--ink);
-            background:
-                radial-gradient(620px 420px at 12% 18%, rgba(183,113,75,.75), transparent 70%),
-                radial-gradient(560px 460px at 88% 82%, rgba(107,115,85,.80), transparent 70%),
-                radial-gradient(420px 320px at 80% 12%, rgba(214,182,137,.70), transparent 70%),
-                linear-gradient(135deg, #3b2a1e, #52402f);
-        }
-        .wrap {
-            width: 100%;
-            max-width: 880px;
-            display: grid;
-            grid-template-columns: 1.1fr 1fr;
-            gap: 48px;
-            align-items: center;
-        }
-        .brand { color: var(--sand); padding: 8px; }
-        .brand small {
-            letter-spacing: .18em;
-            text-transform: uppercase;
-            font-size: 12px;
-            opacity: .75;
-        }
-        .brand h1 {
-            font-family: Georgia, "Times New Roman", serif;
-            font-weight: 400;
-            font-size: 42px;
-            line-height: 1.15;
-            margin: 14px 0 16px;
-        }
-        .brand p { opacity: .8; line-height: 1.6; max-width: 34ch; }
+            * {
+                box-sizing: border-box;
+                margin: 0;
+            }
 
-        .card {
-            padding: 36px 32px;
-            border-radius: 14px;
-            background: rgba(239, 230, 214, .16);
-            border: 1px solid rgba(255, 255, 255, .22);
-            backdrop-filter: blur(18px) saturate(120%);
-            -webkit-backdrop-filter: blur(18px) saturate(120%);
-            box-shadow: 0 20px 50px rgba(30, 18, 10, .35);
-            color: var(--sand);
-        }
-        .card h2 {
-            font-family: Georgia, serif;
-            font-weight: 400;
-            font-size: 26px;
-            margin-bottom: 6px;
-        }
-        .card .sub { font-size: 14px; opacity: .75; margin-bottom: 22px; }
+            body {
+                min-height: 100vh;
+                display: grid;
+                place-items: center;
+                padding: 24px;
+                font-family: "Segoe UI", system-ui, sans-serif;
+                color: #fff;
+                background: #000;
+            }
 
-        label { display: block; font-size: 13px; margin-bottom: 6px; opacity: .85; }
-        input {
-            width: 100%;
-            padding: 11px 13px;
-            margin-bottom: 16px;
-            border-radius: 8px;
-            border: 1px solid rgba(255, 255, 255, .25);
-            background: rgba(255, 255, 255, .12);
-            color: #fff;
-            font-size: 15px;
-            outline: none;
-            transition: border-color .2s, background .2s;
-        }
-        input::placeholder { color: rgba(239, 230, 214, .5); }
-        input:focus {
-            border-color: #d9a077;
-            background: rgba(255, 255, 255, .18);
-        }
-        button {
-            width: 100%;
-            padding: 12px;
-            border: 0;
-            border-radius: 8px;
-            background: var(--clay);
-            color: #fff;
-            font-size: 15px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background .2s, transform .1s;
-        }
-        button:hover { background: #a2623f; }
-        button:active { transform: translateY(1px); }
+            .wrap {
+                width: 100%;
+                max-width: 880px;
+                display: grid;
+                grid-template-columns: 1.1fr 1fr;
+                gap: 48px;
+                align-items: center;
+            }
 
-        .error {
-            background: rgba(160, 50, 40, .35);
-            border: 1px solid rgba(255, 160, 140, .4);
-            padding: 9px 12px;
-            border-radius: 8px;
-            font-size: 14px;
-            margin-bottom: 16px;
-        }
-        .foot { margin-top: 18px; font-size: 14px; text-align: center; opacity: .85; }
-        .foot a { color: #e8bd96; text-decoration: none; border-bottom: 1px solid rgba(232,189,150,.4); }
-        .foot a:hover { border-color: #e8bd96; }
+            .brand {
+                padding: 8px;
+            }
 
-        @@media (max-width: 760px) {
-            .wrap { grid-template-columns: 1fr; gap: 24px; }
-            .brand h1 { font-size: 32px; }
-        }
+                .brand small {
+                    letter-spacing: .18em;
+                    text-transform: uppercase;
+                    font-size: 12px;
+                    color: #fff;
+                    opacity: .6;
+                }
+
+                .brand h1 {
+                    font-family: Georgia, "Times New Roman", serif;
+                    font-weight: 400;
+                    font-size: 84px;
+                    line-height: 1.15;
+                    margin: 14px 0 16px;
+                }
+
+                .brand p {
+                    opacity: .65;
+                    line-height: 1.6;
+                    font-size: 20px;
+                    max-width: 34ch;
+                }
+
+            .card {
+                padding: 36px 32px;
+                border-radius: 8px;
+                background: rgba(255, 255, 255, .03);
+                border: 1px solid rgba(255, 255, 255, .1);
+                backdrop-filter: blur(18px);
+                -webkit-backdrop-filter: blur(18px);
+            }
+
+                .card h2 {
+                    font-family: Georgia, serif;
+                    font-weight: 400;
+                    font-size: 26px;
+                    margin-bottom: 6px;
+                }
+
+                .card .sub {
+                    font-size: 14px;
+                    opacity: .6;
+                    margin-bottom: 22px;
+                }
+
+            label {
+                display: block;
+                font-size: 13px;
+                margin-bottom: 6px;
+                opacity: .8;
+            }
+
+            input {
+                width: 100%;
+                padding: 11px 13px;
+                margin-bottom: 16px;
+                border-radius: 8px;
+                border: 1px solid rgba(255, 255, 255, .15);
+                background: rgba(255, 255, 255, .04);
+                color: #fff;
+                font-size: 15px;
+                outline: none;
+                transition: border-color .2s, background .2s;
+            }
+
+                input::placeholder {
+                    color: rgba(255, 255, 255, .35);
+                }
+
+                input:focus {
+                    border-color: #fff;
+                    background: rgba(255, 255, 255, .07);
+                }
+
+            button {
+                width: 100%;
+                padding: 12px;
+                border: 0;
+                border-radius: 4px;
+                background: #fff;
+                color: #000;
+                font-size: 15px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: opacity .2s, transform .1s;
+            }
+
+                button:hover {
+                    opacity: .85;
+                }
+
+                button:active {
+                    transform: translateY(1px);
+                }
+
+            .error {
+                border: 1px solid rgba(255, 255, 255, .35);
+                background: rgba(255, 255, 255, .06);
+                padding: 9px 12px;
+                border-radius: 4px;
+                font-size: 14px;
+                margin-bottom: 16px;
+            }
+
+            .foot {
+                margin-top: 18px;
+                font-size: 14px;
+                text-align: center;
+                opacity: .85;
+            }
+
+                .foot a {
+                    color: #fff;
+                    text-decoration: none;
+                    border-bottom: 1px solid rgba(255, 255, 255, .5);
+                }
+
+                    .foot a:hover {
+                        border-color: #fff;
+                    }
+
+            @@media (max-width: 760px) {
+                .wrap {
+                    grid-template-columns: 1fr;
+                    gap: 24px;
+                }
+
+                .brand h1 {
+                    font-size: 32px;
+                }
+            }
     </style>
 </head>
 <body>
     <div class="wrap">
         <div class="brand">
             <small>Rental Motor &amp; Mobil</small>
-            <h1>Rental Motor & Mobil</h1>
-            <p>Masuk untuk rental motor & mobil</p>
+            <h1>Rental!?!?</h1>
+            <p>Disini be dah</p>
         </div>
 
         <form class="card" method="post">

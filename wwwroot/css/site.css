@@ -8,10 +8,6 @@ html {
   }
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
 html {
   position: relative;
   min-height: 100%;
@@ -27,5 +23,153 @@ body {
 }
 
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+    text-align: start;
+    .btn,
+    .btn-primary,
+    .btn-success,
+    .btn-warning,
+    .btn-danger,
+    .btn-secondary,
+    .btn-sm {
+        background-color: #333333 !important;
+        border-color: #333333 !important;
+        color: #ffffff !important;
+        border-radius: 8px !important;
+    }
+
+        .btn:hover,
+        .btn:focus,
+        .btn:active,
+        .btn-primary:hover,
+        .btn-success:hover,
+        .btn-warning:hover,
+        .btn-danger:hover,
+        .btn-secondary:hover {
+            background-color: #4a4a4a !important;
+            border-color: #4a4a4a !important;
+            color: #ffffff !important;
+        }
+
+    .btn-sm {
+        border-radius: 4px !important;
+    }
+}
+
+:root {
+    --bs-body-bg: #000;
+    --bs-body-color: #fff;
+    --line: rgba(255, 255, 255, .12);
+}
+
+body {
+    background: #000;
+    color: #fff;
+    font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+h1, h2, h3, h4 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 400;
+}
+
+a {
+    color: #fff;
+}
+
+    a:hover {
+        color: #fff;
+        opacity: .8;
+    }
+
+/* Navbar */
+.navbar {
+    background: #000 !important;
+    border-bottom: 1px solid var(--line);
+}
+
+    .navbar .nav-link {
+        color: #fff !important;
+        opacity: .7;
+    }
+
+        .navbar .nav-link:hover {
+            opacity: 1;
+        }
+
+/* Kartu (dashboard & portal) */
+.card {
+    background: rgba(255, 255, 255, .03);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    color: #fff;
+}
+
+/* Tabel */
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-color: #fff;
+    --bs-table-striped-bg: rgba(255, 255, 255, .03);
+    --bs-table-striped-color: #fff;
+    --bs-table-border-color: var(--line);
+}
+
+    .table th {
+        font-weight: 600;
+        opacity: .7;
+    }
+
+/* Form */
+.form-control, .form-select {
+    background-color: rgba(255, 255, 255, .04);
+    border: 1px solid rgba(255, 255, 255, .15);
+    color: #fff;
+    border-radius: 8px;
+}
+
+    .form-control::placeholder {
+        color: rgba(255, 255, 255, .35);
+    }
+
+    .form-control:focus, .form-select:focus {
+        background-color: rgba(255, 255, 255, .07);
+        border-color: #fff;
+        color: #fff;
+        box-shadow: none;
+    }
+
+    .form-select option {
+        background: #111;
+        color: #fff;
+    }
+
+label {
+    opacity: .8;
+    font-size: 14px;
+}
+
+/* Tombol #333333 */
+.btn, .btn-primary, .btn-success, .btn-warning, .btn-danger, .btn-secondary {
+    background-color: #333333 !important;
+    border: 1px solid rgba(255, 255, 255, .2) !important;
+    color: #fff !important;
+    border-radius: 8px !important;
+}
+
+    .btn:hover, .btn:focus, .btn:active {
+        background-color: #4a4a4a !important;
+        border-color: rgba(255, 255, 255, .35) !important;
+        color: #fff !important;
+    }
+
+.btn-sm {
+    border-radius: 4px !important;
+}
+
+/* Pesan */
+.text-danger {
+    color: #fff !important;
+}
+
+.text-muted, small.text-muted {
+    color: rgba(255, 255, 255, .6) !important;
 }
